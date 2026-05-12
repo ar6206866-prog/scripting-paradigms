@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Webpage usinf Flexbox</title>
+<style>
+    /* Reset some default styles */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+    }
+
+    header, nav, main, footer {
+        padding: 15px;
+    }
+
+    header {
+        background: #4CAF50;
+        color: white;
+        text-align: center;
+    }
+
+    nav {
+        background: #333;
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        color: white;
+        padding: 10px 15px;
+        text-decoration: none;
+        flex: 1 1 auto;
+        text-align: center;
+	transition: background 0.2s;
+    }
+
+    nav a:hover {
+        background: #575757;
+    }
+
+    /* Flex container for main content */
+    .container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 15px;
+    }
+
+    .content {
+        flex: 3 1 60%;
+        background: #f4f4f4;
+        padding: 15px;
+        border-radius: 5px;
+    }
+
+    .sidebar {
+        flex: 1 1 30%;
+        background: #e2e2e2;
+        padding: 15px;
+        border-radius: 5px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    table, th, td {
+        border: 1px solid #999;
+    }
+
+    th, td {
+        padding: 8px;
+        text-align: left;
+    }
+
+tr:nth-child(even){
+	background-color: lightgrey;
+}
+
+    ul {
+        margin-top: 10px;
+        padding-left: 20px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .container {
+            flex-direction: column;
+        }
+        nav a {
+            flex: 1 1 100%;
+        }
+    }
+
+ul li{
+transition: background 0.2s;}
+
+ul li:hover{
+background: rgb(211, 211, 211);
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>My Responsive Flexbox Webpage</h1>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Services</a>
+    <a href="#">Contact</a>
+</nav>
+
+<div class="container">
+    <div class="content">
+        <h2>Main Content</h2>
+        <p>This is the main content area. Below is a sample table:</p>
+
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Class</th>
+                <th>Blood Group</th>
+            </tr>
+            <tr>
+                <td>Rahman</td>
+                <td>Bsc. Cyber Security</td>
+                <td>B+ve</td>
+            </tr>
+            <tr>
+                <td>Mukilan</td>
+                <td>Btech(civil)</td>
+                <td>O+ve</td>
+            </tr>
+            <tr>
+                <td>Partha</td>
+                <td>Bsc. Animation</td>
+                <td>A1+ve</td>
+            </tr>
+<tr>
+                <td>Hari Hara Suthan</td>
+                <td>Bsc. CS</td>
+                <td>A+ve</td>
+            </tr>
+        </table>
+    </div>
+
+    <aside class="sidebar">
+        <h3>Sidebar List</h3>
+        <p>Concepts Used: </p>
+        <ul>
+            <li>HTML Basics</li>
+            <li>CSS Styling</li>
+            <li>JavaScript Essentials</li>
+            <li>Responsive Design</li>
+        </ul>
+    </aside>
+</div>
+</body>
+</html>

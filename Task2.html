@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>Task2</title>
+    
+    <style>
+    
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0037FF, #03FF18);
+      font-family: Segoe UI;
+    }
+      .container{
+        background-color: #ffffff9f;
+        width: 450px;
+        height: 270px;
+        padding: 14px 20px;
+        border-radius: 10px;
+        border: 2px solid #000000;
+        box-shadow: 0 2px 8px 8px rgba(107, 255, 240, 0.4);
+      }
+      
+      .input-items{
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .inputs{
+        border: 2px solid lightgray;
+        outline: none;
+        border-radius: 10px;
+        padding: 10px 14px;
+        transition: border 0.2s;
+      }
+      
+      .inputs:focus{
+        border: 2px solid #FF1C64;
+      }
+      
+      .title{
+        font-size: 25px;
+        color: darkgreen;
+      }
+      
+      .action-buttons{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: row;
+        gap: 20px;
+      }
+      
+      .buttons{
+        flex:1;
+        padding: 10px;
+        border-radius: 10px;
+        border:none;
+        background: white;
+        transition: background 0.2s;
+      }
+      
+      .buttons:hover{
+        background: #C6C0CC;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+    <h1 class="title">Form Validation</h1>
+    <div class="input-items">
+    Name:  <input type="text" class="inputs" id="nameInput" placeholder="Enter your name" />
+    Email: <input type="email" class="inputs" id="emailInput" placeholder="Enter your email" /></div><br>
+    <div class="action-buttons">
+    <input type="submit" class="buttons" id="submitBtn" value="Submit" />
+    <input type="reset" class="buttons" id="resetBtn" value="Clear" /></div>
+  </div>
+  
+  <script>
+    const name = document.getElementById("nameInput");
+    const email = document.getElementById("emailInput");
+    const submit = document.getElementById("submitBtn");
+    const clear = document.getElementById("resetBtn");
+    
+    submit.addEventListener('click', function(){
+      const nvalue = name.value.trim();
+      const evalue = email.value.trim();
+      
+         if (nvalue === "" || evalue === "") {
+      alert("Please fill all the fields");
+    } 
+    else if (nvalue === "Rahman" && evalue === "ragu@gmail.com") {
+      alert(`Welcome ${nvalue} to the miraculous world`);
+    } 
+    else {
+      alert("Error: incorrect username or email");
+    }
+    
+     name.value = "";
+      email.value = "";
+    });
+    
+    clear.addEventListener('click', function(){
+      name.value = "";
+      email.value = "";
+    });
+  </script>
+  </body>
+</html>
